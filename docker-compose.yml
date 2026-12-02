@@ -1,0 +1,16 @@
+services:
+  crunchroom:
+    build: .
+    image: crunchroom:latest
+    container_name: crunchroom
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:8080:8080"   # exposé en local uniquement : nginx fait le reverse proxy
+    volumes:
+      - crunchroom-data:/data
+
+volumes:
+  crunchroom-data:

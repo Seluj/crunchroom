@@ -1,0 +1,16 @@
+{
+  "name": "crunchroom",
+  "version": "1.0.0",
+  "description": "CrunchRoom — réservation de salles par QR code pour l'UTBM Innovation Crunch Lab",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "dev": "ADMIN_PASSWORD=admin DATA_DIR=./data-dev node --disable-warning=ExperimentalWarning --watch server/server.js",
+    "test": "node --test --disable-warning=ExperimentalWarning"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+# Service systemd pour l'option B (sans Docker). Nécessite Node.js >= 22.13.
+# sudo cp deploy/crunchroom.service /etc/systemd/system/ && sudo systemctl enable --now crunchroom
+[Unit]
+Description=CrunchRoom - réservation de salles du Crunch Lab
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/crunchroom
+EnvironmentFile=/opt/crunchroom/.env
+Environment=SERVE_STATIC=false
+Environment=TRUST_PROXY=true
+Environment=DATA_DIR=/var/lib/crunchroom
+StateDirectory=crunchroom
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server/server.js
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

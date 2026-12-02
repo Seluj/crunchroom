@@ -1,0 +1,8 @@
+data
+data-dev
+.env
+.git
+.claude
+node_modules
+*.md
+deploy
